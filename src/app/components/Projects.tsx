@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useInView } from "react-intersection-observer";
 
 const projects = [
   {
@@ -27,7 +26,7 @@ const projects = [
     ],
     gradient: "from-violet-600 to-indigo-600",
     accentColor: "#6366f1",
-    icon: "🤖",
+    icon: "\uD83E\uDD16",
     link: null,
     github: "https://github.com/Divjit07",
   },
@@ -53,7 +52,7 @@ const projects = [
     ],
     gradient: "from-blue-600 to-cyan-600",
     accentColor: "#06b6d4",
-    icon: "📅",
+    icon: "\uD83D\uDCC5",
     link: null,
     github: "https://github.com/Divjit07",
   },
@@ -77,7 +76,7 @@ const projects = [
     ],
     gradient: "from-emerald-600 to-teal-600",
     accentColor: "#10b981",
-    icon: "📈",
+    icon: "\uD83D\uDCC8",
     link: null,
     github: "https://github.com/Divjit07",
   },
@@ -85,7 +84,7 @@ const projects = [
     title: "AutoShop Pro",
     subtitle: "Vehicle Management SaaS Platform",
     description:
-      "Multi-tenant SaaS platform for automotive repair shops — inventory management, work orders, customer records, and invoicing. Real-time tracking with role-based dashboards.",
+      "Multi-tenant SaaS platform for automotive repair shops \u2014 inventory management, work orders, customer records, and invoicing. Real-time tracking with role-based dashboards.",
     tech: [
       "React",
       "Node.js",
@@ -102,7 +101,7 @@ const projects = [
     ],
     gradient: "from-orange-600 to-red-600",
     accentColor: "#f59e0b",
-    icon: "🔧",
+    icon: "\uD83D\uDD27",
     link: null,
     github: "https://github.com/Divjit07",
   },
@@ -120,7 +119,7 @@ const projects = [
     ],
     gradient: "from-pink-600 to-rose-600",
     accentColor: "#ec4899",
-    icon: "🏠",
+    icon: "\uD83C\uDFE0",
     link: null,
     github: "https://github.com/Divjit07",
   },
@@ -145,7 +144,7 @@ const projects = [
     ],
     gradient: "from-red-500 to-pink-500",
     accentColor: "#ef4444",
-    icon: "🏡",
+    icon: "\uD83C\uDFE1",
     link: null,
     github: "https://github.com/Divjit07",
   },
@@ -163,7 +162,7 @@ const projects = [
     ],
     gradient: "from-amber-500 to-yellow-500",
     accentColor: "#f59e0b",
-    icon: "⌚",
+    icon: "\u231A",
     link: "https://franck-muller-smurfette.netlify.app",
     github: "https://github.com/Divjit07",
   },
@@ -181,7 +180,7 @@ const projects = [
     ],
     gradient: "from-green-500 to-emerald-500",
     accentColor: "#22c55e",
-    icon: "👟",
+    icon: "\uD83D\uDC5F",
     link: "https://puma-nitro-elite.vercel.app",
     github: "https://github.com/Divjit07",
   },
@@ -199,7 +198,7 @@ const projects = [
     ],
     gradient: "from-purple-500 to-violet-500",
     accentColor: "#8b5cf6",
-    icon: "🎵",
+    icon: "\uD83C\uDFB5",
     link: "https://navaan-sandhu-waymaker.vercel.app",
     github: "https://github.com/Divjit07",
   },
@@ -212,20 +211,16 @@ function ProjectCard({
   project: (typeof projects)[0];
   index: number;
 }) {
-  const [ref, inView] = useInView({ threshold: 0.1, triggerOnce: true });
-
   return (
     <motion.div
-      ref={ref}
       initial={{ opacity: 0, y: 50 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.6, delay: index * 0.1 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.6, delay: index * 0.05 }}
       whileHover={{ y: -8 }}
       className="glass-card rounded-2xl overflow-hidden group"
     >
-      <div
-        className={`h-2 bg-gradient-to-r ${project.gradient}`}
-      />
+      <div className={`h-2 bg-gradient-to-r ${project.gradient}`} />
       <div className="p-6">
         <div className="flex items-start justify-between mb-4">
           <div>
@@ -244,12 +239,11 @@ function ProjectCard({
           </div>
           <div className="flex gap-2">
             {project.link && (
-              <motion.a
+              <a
                 href={project.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                whileHover={{ scale: 1.1 }}
-                className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-[#888] hover:text-white transition-all"
+                className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-[#888] hover:text-white transition-all hover:scale-110"
                 aria-label={`Visit ${project.title}`}
               >
                 <svg
@@ -265,14 +259,13 @@ function ProjectCard({
                     d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
                   />
                 </svg>
-              </motion.a>
+              </a>
             )}
-            <motion.a
+            <a
               href={project.github}
               target="_blank"
               rel="noopener noreferrer"
-              whileHover={{ scale: 1.1 }}
-              className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-[#888] hover:text-white transition-all"
+              className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-[#888] hover:text-white transition-all hover:scale-110"
               aria-label={`GitHub for ${project.title}`}
             >
               <svg
@@ -282,7 +275,7 @@ function ProjectCard({
               >
                 <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
               </svg>
-            </motion.a>
+            </a>
           </div>
         </div>
 
@@ -297,7 +290,7 @@ function ProjectCard({
               className="flex items-start gap-2 text-xs text-[#aaa]"
             >
               <span style={{ color: project.accentColor }} className="mt-0.5">
-                ▸
+                \u25B8
               </span>
               {highlight}
             </div>
@@ -316,15 +309,14 @@ function ProjectCard({
         </div>
 
         {project.link && (
-          <motion.a
+          <a
             href={project.link}
             target="_blank"
             rel="noopener noreferrer"
-            whileHover={{ scale: 1.02 }}
             className={`mt-5 block text-center py-2.5 rounded-xl text-sm font-medium bg-gradient-to-r ${project.gradient} text-white opacity-90 hover:opacity-100 transition-opacity`}
           >
-            View Live Site →
-          </motion.a>
+            View Live Site \u2192
+          </a>
         )}
       </div>
     </motion.div>
@@ -332,16 +324,15 @@ function ProjectCard({
 }
 
 export default function Projects() {
-  const [ref, inView] = useInView({ threshold: 0.05, triggerOnce: true });
-
   return (
-    <section id="projects" className="relative py-32 px-6" ref={ref}>
+    <section id="projects" className="relative py-32 px-6">
       <div className="absolute top-1/3 right-0 w-[400px] h-[400px] bg-purple-500/5 rounded-full blur-[100px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto relative">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
@@ -352,8 +343,8 @@ export default function Projects() {
             Featured <span className="gradient-text">Projects</span>
           </h2>
           <p className="text-[#888] max-w-xl mx-auto">
-            Production-deployed applications across full-stack web, cloud,
-            AI, and analytics
+            Production-deployed applications across full-stack web, cloud, AI,
+            and analytics
           </p>
         </motion.div>
 

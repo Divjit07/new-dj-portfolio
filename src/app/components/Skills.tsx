@@ -1,12 +1,11 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useInView } from "react-intersection-observer";
 
 const skillCategories = [
   {
     title: "Languages",
-    icon: "⟨/⟩",
+    icon: "</\u200B>",
     skills: [
       "TypeScript",
       "JavaScript",
@@ -23,7 +22,7 @@ const skillCategories = [
   },
   {
     title: "Frontend & Mobile",
-    icon: "◻",
+    icon: "\u25FB",
     skills: [
       "React.js",
       "Next.js",
@@ -39,7 +38,7 @@ const skillCategories = [
   },
   {
     title: "Backend & APIs",
-    icon: "⚙",
+    icon: "\u2699",
     skills: [
       "Node.js",
       "Express.js",
@@ -53,7 +52,7 @@ const skillCategories = [
   },
   {
     title: "Cloud & DevOps",
-    icon: "☁",
+    icon: "\u2601",
     skills: [
       "AWS (EC2, S3, Lambda)",
       "Firebase",
@@ -66,8 +65,8 @@ const skillCategories = [
     color: "#f59e0b",
   },
   {
-    title: "AI & Machine Learning",
-    icon: "🧠",
+    title: "AI & ML",
+    icon: "\uD83E\uDDE0",
     skills: [
       "LLM Integration",
       "OpenAI",
@@ -83,7 +82,7 @@ const skillCategories = [
   },
   {
     title: "Databases",
-    icon: "◎",
+    icon: "\u25CE",
     skills: [
       "PostgreSQL",
       "MySQL",
@@ -98,7 +97,7 @@ const skillCategories = [
   },
   {
     title: "Security & Auth",
-    icon: "🔒",
+    icon: "\uD83D\uDD12",
     skills: [
       "JWT",
       "OAuth 2.0",
@@ -111,7 +110,7 @@ const skillCategories = [
   },
   {
     title: "Tools & Practices",
-    icon: "⚡",
+    icon: "\u26A1",
     skills: [
       "Git",
       "GitHub",
@@ -127,16 +126,15 @@ const skillCategories = [
 ];
 
 export default function Skills() {
-  const [ref, inView] = useInView({ threshold: 0.1, triggerOnce: true });
-
   return (
-    <section id="skills" className="relative py-32 px-6" ref={ref}>
+    <section id="skills" className="relative py-32 px-6">
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-[var(--accent)]/5 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="max-w-6xl mx-auto relative">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
@@ -153,7 +151,8 @@ export default function Skills() {
             <motion.div
               key={category.title}
               initial={{ opacity: 0, y: 30 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.1 }}
               transition={{ delay: i * 0.08, duration: 0.5 }}
               whileHover={{ y: -5 }}
               className="glass-card rounded-2xl p-6 group"

@@ -1,26 +1,14 @@
 "use client";
 
-import { motion } from "framer-motion";
-
 export default function Footer() {
   return (
     <footer className="relative py-8 px-6 border-t border-white/5">
       <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-        <motion.p
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="text-sm text-[#666]"
-        >
+        <p className="text-sm text-[#666]">
           &copy; {new Date().getFullYear()} Divjit Singh. All rights reserved.
-        </motion.p>
+        </p>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="flex items-center gap-4"
-        >
+        <div className="flex items-center gap-4">
           {[
             { href: "https://github.com/Divjit07", label: "GitHub" },
             {
@@ -43,16 +31,11 @@ export default function Footer() {
               {link.label}
             </a>
           ))}
-        </motion.div>
+        </div>
 
-        <motion.p
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="text-sm text-[#444]"
-        >
+        <p className="text-sm text-[#444]">
           Built with Next.js, Three.js & Framer Motion
-        </motion.p>
+        </p>
       </div>
     </footer>
   );

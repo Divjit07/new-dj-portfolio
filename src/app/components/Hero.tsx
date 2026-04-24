@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import dynamic from "next/dynamic";
 
 const ParticleField = dynamic(() => import("./ParticleField"), { ssr: false });
@@ -23,87 +22,50 @@ export default function Hero() {
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#050505] z-[1]" />
 
       <div className="relative z-10 text-center px-6 max-w-5xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.5 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="mb-6"
-        >
+        <div className="mb-6 animate-scale-in">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[var(--accent)]/30 bg-[var(--accent)]/5 text-sm text-[var(--accent-light)]">
             <span className="w-2 h-2 rounded-full bg-green-400 pulse-glow" />
             Available for opportunities
           </div>
-        </motion.div>
+        </div>
 
-        <motion.h1
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-6"
-        >
+        <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-6 animate-fade-in-up delay-200">
           <span className="text-white">Hi, I&apos;m </span>
           <span className="gradient-text">Divjit Singh</span>
-        </motion.h1>
+        </h1>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          className="flex flex-wrap items-center justify-center gap-3 mb-8"
-        >
-          {roles.map((role, i) => (
-            <motion.span
+        <div className="flex flex-wrap items-center justify-center gap-3 mb-8 animate-fade-in-up delay-300">
+          {roles.map((role) => (
+            <span
               key={role}
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.5 + i * 0.1 }}
               className="px-4 py-1.5 rounded-full text-sm border border-white/10 bg-white/5 text-[#ccc] hover:border-[var(--accent)]/50 hover:text-white transition-all duration-300"
             >
               {role}
-            </motion.span>
+            </span>
           ))}
-        </motion.div>
+        </div>
 
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-          className="text-lg md:text-xl text-[#999] max-w-2xl mx-auto mb-10 leading-relaxed"
-        >
+        <p className="text-lg md:text-xl text-[#999] max-w-2xl mx-auto mb-10 leading-relaxed animate-fade-in-up delay-400">
           Building production-grade software across full-stack web, cloud
           infrastructure, AI systems, and data analytics.
-        </motion.p>
+        </p>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.8 }}
-          className="flex flex-wrap items-center justify-center gap-4"
-        >
-          <motion.a
+        <div className="flex flex-wrap items-center justify-center gap-4 animate-fade-in-up delay-500">
+          <a
             href="#projects"
-            whileHover={{ scale: 1.05, boxShadow: "0 0 30px rgba(99,102,241,0.4)" }}
-            whileTap={{ scale: 0.95 }}
-            className="px-8 py-3 rounded-full bg-[var(--accent)] text-white font-medium hover:bg-[var(--accent-dark)] transition-colors"
+            className="px-8 py-3 rounded-full bg-[var(--accent)] text-white font-medium hover:bg-[var(--accent-dark)] hover:shadow-[0_0_30px_rgba(99,102,241,0.4)] transition-all duration-300"
           >
             View My Work
-          </motion.a>
-          <motion.a
+          </a>
+          <a
             href="#contact"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
             className="px-8 py-3 rounded-full border border-white/20 text-white hover:border-white/40 hover:bg-white/5 transition-all"
           >
             Get in Touch
-          </motion.a>
-        </motion.div>
+          </a>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.2 }}
-          className="mt-16 flex justify-center gap-6"
-        >
+        <div className="mt-16 flex justify-center gap-6 animate-fade-in delay-700">
           {[
             {
               href: "https://github.com/Divjit07",
@@ -133,39 +95,25 @@ export default function Hero() {
               ),
             },
           ].map((social) => (
-            <motion.a
+            <a
               key={social.label}
               href={social.href}
               target="_blank"
               rel="noopener noreferrer"
-              whileHover={{ scale: 1.2, y: -2 }}
-              className="p-3 rounded-full border border-white/10 text-[#888] hover:text-white hover:border-[var(--accent)]/50 transition-all"
+              className="p-3 rounded-full border border-white/10 text-[#888] hover:text-white hover:border-[var(--accent)]/50 hover:scale-110 transition-all duration-300"
               aria-label={social.label}
             >
               {social.icon}
-            </motion.a>
+            </a>
           ))}
-        </motion.div>
+        </div>
       </div>
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10"
-      >
-        <motion.div
-          animate={{ y: [0, 10, 0] }}
-          transition={{ duration: 2, repeat: Infinity }}
-          className="w-6 h-10 rounded-full border-2 border-white/20 flex justify-center pt-2"
-        >
-          <motion.div
-            animate={{ opacity: [0, 1, 0], y: [0, 12, 0] }}
-            transition={{ duration: 2, repeat: Infinity }}
-            className="w-1 h-2 rounded-full bg-white/50"
-          />
-        </motion.div>
-      </motion.div>
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 animate-fade-in delay-800">
+        <div className="w-6 h-10 rounded-full border-2 border-white/20 flex justify-center pt-2 scroll-border">
+          <div className="w-1 h-2 rounded-full bg-white/50 scroll-dot" />
+        </div>
+      </div>
     </section>
   );
 }

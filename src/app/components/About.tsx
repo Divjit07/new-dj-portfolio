@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useInView } from "react-intersection-observer";
 
 const stats = [
   { label: "GPA", value: "86.7", suffix: "%" },
@@ -10,15 +9,20 @@ const stats = [
   { label: "Cost Reduction", value: "60", suffix: "%" },
 ];
 
-export default function About() {
-  const [ref, inView] = useInView({ threshold: 0.2, triggerOnce: true });
+const fadeUp = {
+  hidden: { opacity: 0, y: 40 },
+  visible: { opacity: 1, y: 0 },
+};
 
+export default function About() {
   return (
-    <section id="about" className="relative py-32 px-6" ref={ref}>
+    <section id="about" className="relative py-32 px-6">
       <div className="max-w-6xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
@@ -32,8 +36,10 @@ export default function About() {
 
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
+            variants={{ hidden: { opacity: 0, x: -50 }, visible: { opacity: 1, x: 0 } }}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
             <p className="text-[#bbb] leading-relaxed mb-6 text-lg">
@@ -54,23 +60,20 @@ export default function About() {
             </p>
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="grid grid-cols-2 gap-4"
-          >
+          <div className="grid grid-cols-2 gap-4">
             {stats.map((stat, i) => (
               <motion.div
                 key={stat.label}
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={inView ? { opacity: 1, scale: 1 } : {}}
-                transition={{ delay: 0.5 + i * 0.1 }}
+                variants={{ hidden: { opacity: 0, scale: 0.8 }, visible: { opacity: 1, scale: 1 } }}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ delay: 0.3 + i * 0.1, duration: 0.5 }}
                 whileHover={{
                   scale: 1.05,
                   borderColor: "rgba(99,102,241,0.4)",
                 }}
-                className="glass-card rounded-2xl p-6 text-center transition-all duration-300"
+                className="glass-card rounded-2xl p-6 text-center"
               >
                 <div className="text-3xl md:text-4xl font-bold gradient-text mb-2">
                   {stat.value}
@@ -79,7 +82,7 @@ export default function About() {
                 <div className="text-sm text-[#888]">{stat.label}</div>
               </motion.div>
             ))}
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useInView } from "react-intersection-observer";
 
 const contactLinks = [
   {
@@ -92,16 +91,15 @@ const contactLinks = [
 ];
 
 export default function Contact() {
-  const [ref, inView] = useInView({ threshold: 0.2, triggerOnce: true });
-
   return (
-    <section id="contact" className="relative py-32 px-6" ref={ref}>
+    <section id="contact" className="relative py-32 px-6">
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[var(--accent)]/5 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="max-w-4xl mx-auto relative">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
@@ -122,7 +120,8 @@ export default function Contact() {
             const inner = (
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
-                animate={inView ? { opacity: 1, y: 0 } : {}}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
                 transition={{ delay: 0.1 * i, duration: 0.5 }}
                 whileHover={{ y: -5, borderColor: "rgba(99,102,241,0.3)" }}
                 className="glass-card rounded-2xl p-6 flex flex-col items-center text-center gap-3 cursor-pointer group"
@@ -159,18 +158,14 @@ export default function Contact() {
 
         <motion.div
           initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ delay: 0.6, duration: 0.5 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ delay: 0.4, duration: 0.5 }}
           className="mt-12 text-center"
         >
-          <motion.a
+          <a
             href="mailto:divjitsingh2001@yahoo.com"
-            whileHover={{
-              scale: 1.05,
-              boxShadow: "0 0 40px rgba(99,102,241,0.3)",
-            }}
-            whileTap={{ scale: 0.95 }}
-            className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-[var(--accent)] to-purple-500 text-white font-medium text-lg hover:opacity-90 transition-opacity"
+            className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-[var(--accent)] to-purple-500 text-white font-medium text-lg hover:opacity-90 hover:shadow-[0_0_40px_rgba(99,102,241,0.3)] transition-all duration-300"
           >
             <svg
               className="w-5 h-5"
@@ -186,7 +181,7 @@ export default function Contact() {
               />
             </svg>
             Say Hello
-          </motion.a>
+          </a>
         </motion.div>
       </div>
     </section>

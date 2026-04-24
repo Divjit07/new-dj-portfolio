@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useInView } from "react-intersection-observer";
 
 const coursework = [
   "Machine Learning",
@@ -20,14 +19,13 @@ const coursework = [
 ];
 
 export default function Education() {
-  const [ref, inView] = useInView({ threshold: 0.2, triggerOnce: true });
-
   return (
-    <section id="education" className="relative py-32 px-6" ref={ref}>
+    <section id="education" className="relative py-32 px-6">
       <div className="max-w-4xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
@@ -41,7 +39,8 @@ export default function Education() {
 
         <motion.div
           initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.8, delay: 0.2 }}
           className="glass-card rounded-2xl p-8 md:p-10"
         >
@@ -79,16 +78,13 @@ export default function Education() {
               Relevant Coursework
             </h4>
             <div className="flex flex-wrap gap-2">
-              {coursework.map((course, i) => (
-                <motion.span
+              {coursework.map((course) => (
+                <span
                   key={course}
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={inView ? { opacity: 1, scale: 1 } : {}}
-                  transition={{ delay: 0.3 + i * 0.04 }}
                   className="px-3 py-1.5 text-xs rounded-full bg-white/5 text-[#aaa] border border-white/5 hover:border-[var(--accent)]/30 hover:text-white transition-all cursor-default"
                 >
                   {course}
-                </motion.span>
+                </span>
               ))}
             </div>
           </div>
@@ -96,8 +92,9 @@ export default function Education() {
 
         <motion.div
           initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, delay: 0.4 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.8, delay: 0.3 }}
           className="mt-8 glass-card rounded-2xl p-8"
         >
           <h4 className="text-sm uppercase tracking-wider text-[#888] mb-6">
